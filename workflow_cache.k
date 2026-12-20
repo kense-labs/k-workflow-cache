@@ -1,7 +1,7 @@
 namespace workflow_cache;
 
 import std;
-import .internal.core;
+import .internal.workflow_cache_core;
 
 struct CacheHit {
     ok:    bool = false,
@@ -27,7 +27,7 @@ fn find_cache(primary_key: const u8[:], restore_key: const u8[:], cached_key: co
     if cached_key == primary_key {
         return CacheHit { ok: true, rc: 0, hit: true, exact: true };
     }
-    if core::prefix_hit(cached_key, restore_key) {
+    if workflow_cache_core::prefix_hit(cached_key, restore_key) {
         return CacheHit { ok: true, rc: 0, hit: true, exact: false };
     }
     return CacheHit { ok: true, rc: 0, hit: false, exact: false };
