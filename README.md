@@ -1,6 +1,6 @@
 # k-workflow-cache
 
-K0949 · 缓存服务接口 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0949 · 缓存服务接口 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 CI 缓存键查找器，优先精确匹配主键，其次回退前缀恢复键（restore_key），禁止跨分支作用域越权读取。
 
@@ -11,7 +11,7 @@ CI 缓存键查找器，优先精确匹配主键，其次回退前缀恢复键�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import workflow_cache;`：
 
 ```sh
-k add kense-labs/k-workflow-cache --version "^0.1.0"
+k add kense-labs/k-workflow-cache --version "^0.1.1"
 k lock
 k audit
 ```
