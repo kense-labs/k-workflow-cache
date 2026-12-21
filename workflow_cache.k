@@ -10,14 +10,14 @@ struct CacheHit {
     exact: bool = false,
 }
 
-fn cache_diagnostic(rc: i64) -> const u8[:] {
+inline fn cache_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "empty_cache_primary_key"; }
     if rc == 2 { return "cache_scope_mismatch"; }
     return "unknown_error";
 }
 
-fn find_cache(primary_key: const u8[:], restore_key: const u8[:], cached_key: const u8[:], same_scope: bool) -> CacheHit {
+inline fn find_cache(primary_key: const u8[:], restore_key: const u8[:], cached_key: const u8[:], same_scope: bool) -> CacheHit {
     if primary_key.len == 0 {
         return CacheHit { ok: false, rc: 1, .. };
     }
